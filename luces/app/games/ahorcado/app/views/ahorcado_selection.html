@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Dificultad - Ahorcado</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body>
+    <div class="min-h-screen flex flex-col">
+        <!-- Barra Superior  -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <span class="material-symbols-outlined">casino</span>
+                    <h1 id="header-title">AHORCADO</h1>
+                </div>
+                <div class="header-icons">
+                    
+                    <!-- Botón de Configuración con Menú Desplegable -->
+                    <div class="settings-menu-container">
+                        <a href="../../word_management/index.php" class="material-symbols-outlined" title="Gestor de Palabras">settings</a>
+                        <div id="settings-menu" class="settings-menu" style="display: none;">
+                            <a href="../../../../../index.html">
+                                <span class="material-symbols-outlined">home</span>
+                                Menú Principal
+                            </a>
+                            <a href="../../../../user_management/index.php">
+                                <span class="material-symbols-outlined">group</span>
+                                Gestionar Usuarios
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="wrapper" class="flex-grow flex flex-col items-center justify-center p-6 relative">
+            
+            <!-- Botón de Regreso -->
+            <a href="/proyecto/luces/app/controllers/gameController.php" class="back-button flex items-center text-gray-600 hover:text-gray-800 transition-colors mb-8">
+                <span class="material-symbols-outlined mr-1">arrow_back</span>
+                Regresar al Menú
+            </a>
+
+            <div class="game-selection-container w-full max-w-xl text-center">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Juego del Ahorcado</h2>
+                <p class="text-lg text-gray-600 mb-8">Selecciona la dificultad para comenzar:</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="../../app/controllers/ahorcadoController.php?dificultad=1" class="difficulty-button w-48 p-4 rounded-lg text-center text-white font-semibold transition-all duration-300 shadow-lg hover:shadow-xl bg-purple-400 hover:bg-purple-500">
+                        Fácil (Nivel 1)
+                    </a>
+                    <a href="../../app/controllers/ahorcadoController.php?dificultad=2" class="difficulty-button w-48 p-4 rounded-lg text-center text-white font-semibold transition-all duration-300 shadow-lg hover:shadow-xl bg-purple-400 hover:bg-purple-500">
+                        Medio (Nivel 2)
+                    </a>
+                    <a href="../../app/controllers/ahorcadoController.php?dificultad=3" class="difficulty-button w-48 p-4 rounded-lg text-center text-white font-semibold transition-all duration-300 shadow-lg hover:shadow-xl bg-purple-400 hover:bg-purple-500">
+                        Difícil (Nivel 3)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+/* Variables de color */
+:root {
+    --color-primary: #bb98de; /* Morado principal */
+    --color-background-light: #f7f6f8; /* Fondo claro */
+    --color-background-dark: #19141e; /* Fondo oscuro */
+    --color-text-dark: #140d1b; /* Texto oscuro */
+    --color-text-light: #ffffff; /* Texto claro */
+    --color-text-gray: #6b7280; /* Gris para texto secundario */
+    --color-text-gray-dark: #e5e7eb; /* Gris claro para texto oscuro */
+    --color-shadow-primary: rgba(187, 152, 222, 0.3);
+    --color-shadow-secondary: rgba(187, 152, 222, 0.1);
+}
+
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+body {
+    background-color: var(--color-background-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilos para el modo oscuro */
+body.dark {
+    background-color: var(--color-background-dark);
+}
+
+.min-h-screen {
+    min-height: 100vh;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+/* Header (Barra de Navegación Superior) */
+.main-header {
+    background-color: var(--color-primary);
+    padding: 1rem; 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); 
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-content {
+    max-width: 80rem; 
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.header-logo .material-symbols-outlined {
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+}
+
+.header-logo h1 {
+    font-size: 1.25rem; 
+    font-weight: 700; 
+    color: var(--color-text-light);
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-text-light);
+}
+
+.header-icons .material-symbols-outlined {
+    cursor: pointer;
+}
+
+/* Menú Desplegable de Configuración */
+.settings-menu-container {
+    position: relative;
+}
+
+.settings-menu {
+    position: absolute;
+    right: 0;
+    margin-top: 0.5rem;
+    width: 12rem; 
+    background-color: var(--color-text-light);
+    border-radius: 0.375rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); 
+    padding-top: 0.25rem;
+    z-index: 20;
+    display: none; 
+}
+
+body.dark .settings-menu {
+    background-color: var(--color-background-dark);
+}
+
+.settings-menu.active {
+    display: block; /* Visible al hacer click */
+}
+
+.settings-menu a {
+    display: block;
+    padding: 0.5rem 1rem; 
+    font-size: 0.875rem;
+    color: var(--color-text-gray);
+    transition: background-color 0.15s;
+    display: flex;
+    align-items: center;
+}
+
+body.dark .settings-menu a {
+    color: var(--color-text-gray-dark);
+}
+
+.settings-menu a:hover {
+    background-color: #f3f4f6;
+}
+
+body.dark .settings-menu a:hover {
+    background-color: #374151;
+}
+
+.settings-menu a .material-symbols-outlined {
+    margin-right: 0.5rem; 
+    font-size: 1rem; 
+    vertical-align: middle;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    max-width: 56rem; 
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    padding: 1.5rem; 
+}
+
+/* Tarjeta de Bienvenida */
+.welcome-card {
+    background-color: rgba(187, 152, 222, 0.1);
+    padding: 1.5rem; 
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); 
+    margin-bottom: 2rem; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.dark .welcome-card {
+    background-color: rgba(187, 152, 222, 0.2); 
+}
+
+.welcome-card h2 {
+    font-size: 1.5rem; 
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+body.dark .welcome-card h2 {
+    color: var(--color-text-light);
+}
+
+.welcome-card p {
+    font-size: 1.125rem; 
+    color: var(--color-text-gray);
+}
+
+body.dark .welcome-card p {
+    color: var(--color-text-gray-dark);
+}
+
+.welcome-card span {
+    font-size: 2.25rem;
+}
+
+/* Título de Selección */
+.selection-title {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+}
+
+/* Grid de Opciones */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+    gap: 1.5rem; 
+}
+
+/* Tarjeta de Menú */
+.card-menu {
+    display: block;
+    padding: 1.5rem;
+    background-color: var(--color-text-light);
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); 
+    text-align: center;
+    transition: all 0.3s; /* transition-all duration-300 */
+    border: 1px solid transparent;
+}
+
+body.dark .card-menu {
+    background-color: var(--color-background-dark);
+}
+
+.card-menu:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px var(--color-shadow-primary), 0 4px 6px -2px var(--color-shadow-secondary);
+    border-color: rgba(187, 152, 222, 0.5); 
+}
+
+.card-icon-container {
+    width: 5rem;
+    height: 5rem;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: rgba(187, 152, 222, 0.1);
+    border-radius: 9999px; /* rounded-full */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem; 
+}
+
+.card-icon-container .material-symbols-outlined {
+    color: var(--color-primary);
+    font-size: 2.25rem;
+}
+
+.card-menu p {
+    font-size: 1.25rem; 
+    font-weight: 600; /* font-semibold */
+    color: var(--color-text-dark);
+}
+
+body.dark .card-menu p {
+    color: var(--color-text-light);
+}
+
+/* Footer */
+.main-footer {
+    background-color: var(--color-primary);
+    padding: 1rem; 
+    margin-top: 2rem; 
+}
+
+.footer-content {
+    max-width: 80rem; 
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--color-text-light);
+    text-align: center;
+    font-size: 0.75rem; 
+}
+
+/* Estilos para los botones de Autenticación en el Header */
+.auth-buttons {
+    display: flex;
+    gap: 0.5rem; /* Espacio entre los botones */
+    align-items: center;
+}
+
+.auth-button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem; 
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    border: 2px solid var(--color-text-light); 
+    color: var(--color-text-light);
+    background-color: transparent;
+}
+
+.auth-button:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Ligero fondo blanco al pasar el ratón */
+}
+
+/* Estilo para el botón de Registrarse (más prominente) */
+#register-button {
+    background-color: var(--color-text-light); /* Fondo blanco */
+    color: var(--color-primary); /* Texto morado */
+    border-color: var(--color-text-light);
+}
+
+#register-button:hover {
+    background-color: var(--color-primary); /* Fondo morado al pasar el ratón */
+    color: var(--color-text-light); /* Texto blanco */
+}

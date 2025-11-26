@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lectura - Luces de Memoria</title>
+
+    <link rel="stylesheet" href="../public/css/main.css">
+    <style>
+        /* Estilos específicos para la selección de lectura */
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .story-card {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .story-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        .story-card-content {
+            padding: 15px;
+        }
+        .story-card-content h3 {
+            color: #5E35B1; /* Color morado */
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+        .story-card-content p {
+            color: #757575;
+            font-size: 0.9em;
+            margin-bottom: 0;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .page-header h2 {
+            font-size: 2em;
+            color: #333;
+            margin: 0;
+        }
+        .back-link {
+            color: #5E35B1;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .back-link .material-symbols-outlined {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <header class="top-bar">
+            <div class="logo-section">
+                <span class="material-symbols-outlined">lightbulb</span>
+                <span class="app-title">LUCES DE MEMORIA</span>
+                <span class="page-title">LECTURA</span>
+            </div>
+            <div class="user-section">
+                <a href="/proyecto/luces/index.html" class="material-symbols-outlined" title="Menú Principal">home</a>
+                <span class="material-symbols-outlined">person</span>
+                <span class="material-symbols-outlined">settings</span>
+            </div>
+        </header>
+
+        <!-- Parte donde se muestran los diferentes cuentos, parte beta -->
+
+        <div class="content-area">
+            <div class="page-header">
+                <a href="../../index.html" class="back-link">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    Regresar
+                </a>
+                <h2>Elige una historia para leer</h2>
+            </div>
+
+            <div class="story-grid">
+                <!-- Historia 1: Caperucita Roja -->
+                <a href="MultimediaController.php?action=leer_historia&historia=caperucita" class="story-card">
+                    <img src="../multimedia/lectura/caperucita.jpg" alt="Caperucita Roja">
+                    <div class="story-card-content">
+                        <h3>Caperucita Roja</h3>
+                        <p>Una niña se encuentra con un lobo astuto en su camino a casa de su abuela.</p>
+                    </div>
+                </a>
+
+                <!-- Historia 2: Los Tres Cerditos -->
+                <a href="MultimediaController.php?action=leer_historia&historia=cerditos" class="story-card">
+                    <img src="../multimedia/lectura/cerditos.jpg" alt="Los Tres Cerditos">
+                    <div class="story-card-content">
+                        <h3>Los Tres Cerditos</h3>
+                        <p>Tres hermanos cerditos construyen sus casas para protegerse de un lobo feroz.</p>
+                    </div>
+                </a>
+
+                <!-- Historia 3: La Liebre y la Tortuga -->
+                <a href="MultimediaController.php?action=leer_historia&historia=liebre" class="story-card">
+                    <img src="../multimedia/lectura/liebre.jpg" alt="La Liebre y la Tortuga">
+                    <div class="story-card-content">
+                        <h3>La Liebre y la Tortuga</h3>
+                        <p>Una carrera entre una liebre veloz y una tortuga lenta pero constante.</p>
+                    </div>
+                </a>
+
+                <!-- Historia 4: El Patito Feo -->
+                <a href="MultimediaController.php?action=leer_historia&historia=patito" class="story-card">
+                    <img src="../multimedia/lectura/patito.jpg" alt="El Patito Feo">
+                    <div class="story-card-content">
+                        <h3>El Patito Feo</h3>
+                        <p>Un patito es marginado por ser diferente, pero crece para convertirse en un hermoso cisne.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer (Replicando el estilo del proyecto) -->
+        <footer class="bottom-bar">
+            <p>Derechos Reservados © 2024 Luces de Memoria. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

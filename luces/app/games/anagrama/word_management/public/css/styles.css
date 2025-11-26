@@ -1,0 +1,221 @@
+
+.main-header {
+    background-color: #9370DB; /* Morado claro */
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo .material-symbols-outlined {
+    font-size: 30px;
+    margin-right: 10px;
+}
+
+#header-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.header-icons a, .header-icons span {
+    color: white;
+    font-size: 24px;
+    margin-left: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Estilos del contenedor principal */
+#wrapper {
+    padding: 20px;
+    flex-grow: 1;
+    background-color: #f8f8f8; /* Fondo gris claro */
+}
+
+.crud-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Estilos de la tabla */
+.crud-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.crud-table th, .crud-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.crud-table th {
+    background-color: #f2f2f2;
+    color: #333;
+    font-weight: bold;
+}
+
+.crud-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Estilos de los botones de acción */
+.actions-cell {
+    white-space: nowrap;
+}
+
+.action-link {
+    margin-right: 10px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.edit-link {
+    color: #9370DB; /* Morado */
+}
+
+.delete-link {
+    color: #e74c3c; /* Rojo */
+}
+
+/* Estilos del botón de insertar */
+.insert-button {
+    background-color: #9370DB; /* Morado */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 20px;
+    transition: background-color 0.3s;
+}
+
+.insert-button:hover {
+    background-color: #7B68EE; /* Morado más oscuro */
+}
+
+.insert-button .material-symbols-outlined {
+    margin-right: 5px;
+}
+
+/* Estilos del formulario */
+.crud-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.crud-form-group {
+    margin-bottom: 15px;
+}
+
+.crud-form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.crud-form-group input[type="text"],
+.crud-form-group input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.crud-form-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.crud-button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.submit-button {
+    background-color: #9370DB; /* Morado */
+    color: white;
+}
+
+.submit-button:hover {
+    background-color: #7B68EE;
+}
+
+.cancel-button {
+    background-color: #ccc;
+    color: #333;
+}
+
+.cancel-button:hover {
+    background-color: #bbb;
+}
+
+/* Estilos del footer */
+.bottom-bar {
+    background-color: #f2f2f2;
+    color: #666;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 12px;
+    border-top: 1px solid #ddd;
+}
+
+/* Mensajes */
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.no-records {
+    text-align: center;
+    color: #666;
+    margin-top: 30px;
+}

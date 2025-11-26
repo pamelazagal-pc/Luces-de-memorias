@@ -1,0 +1,189 @@
+
+:root {
+    --color-primary: #bb98de; /* Morado principal */
+    --color-background-light: #f7f6f8; /* Fondo claro */
+    --color-background-dark: #19141e; /* Fondo oscuro */
+    --color-text-dark: #140d1b; /* Texto oscuro */
+    --color-text-light: #ffffff; /* Texto claro */
+    --color-text-gray: #6b7280; /* Gris para texto secundario */
+    --color-text-gray-dark: #e5e7eb; /* Gris claro para texto oscuro */
+    --color-shadow-primary: rgba(187, 152, 222, 0.3);
+    --color-shadow-secondary: rgba(187, 152, 222, 0.1);
+}
+
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+body {
+    background-color: var(--color-background-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilos para el modo oscuro */
+body.dark {
+    background-color: var(--color-background-dark);
+}
+
+.min-h-screen {
+    min-height: 100vh;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+/* Header */
+.main-header {
+    background-color: var(--color-primary);
+    padding: 1rem; /* p-4 */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); /* shadow-lg */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-content {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.header-logo .material-symbols-outlined {
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+}
+
+.header-logo h1 {
+    font-size: 1.25rem;
+    font-weight: 700; 
+    color: var(--color-text-light);
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem; 
+    color: var(--color-text-light);
+}
+
+.header-icons .material-symbols-outlined {
+    cursor: pointer;
+}
+
+/* Menú Desplegable de Configuración */
+.settings-menu-container {
+    position: relative;
+}
+
+.settings-menu {
+    position: absolute;
+    right: 0;
+    margin-top: 0.5rem; 
+    width: 12rem;
+    background-color: var(--color-text-light);
+    border-radius: 0.375rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    padding-top: 0.25rem;
+    z-index: 20;
+    display: none; /* Oculto por defecto */
+}
+
+body.dark .settings-menu {
+    background-color: var(--color-background-dark);
+}
+
+.settings-menu.active {
+    display: block; /* Visible al hacer click */
+}
+
+.settings-menu a {
+    display: block;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: var(--color-text-gray);
+    transition: background-color 0.15s;
+    display: flex;
+    align-items: center;
+}
+
+body.dark .settings-menu a {
+    color: var(--color-text-gray-dark);
+}
+
+.settings-menu a:hover {
+    background-color: #f3f4f6; 
+}
+
+body.dark .settings-menu a:hover {
+    background-color: #374151;
+}
+
+.settings-menu a .material-symbols-outlined {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+    vertical-align: middle;
+}
+
+/* Estilos para el botón de regreso */
+.back-button {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-gray);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s;
+    margin-bottom: 1rem;
+}
+
+.back-button:hover {
+    color: var(--color-text-dark);
+}
+
+.back-button .material-symbols-outlined {
+    font-size: 1.25rem;
+    margin-right: 0.25rem;
+}
+
+/* Estilos para el contenedor de selección de juego */
+.game-selection-container {
+    padding: 2rem;
+    background-color: var(--color-background-light);
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+body.dark .game-selection-container {
+    background-color: var(--color-background-dark);
+}
+
+.game-selection-container h2 {
+    color: var(--color-text-dark);
+}
+
+body.dark .game-selection-container h2 {
+    color: var(--color-text-light);
+}
+
+.game-selection-container p {
+    color: var(--color-text-gray);
+}
+
+body.dark .game-selection-container p {
+    color: var(--color-text-gray-dark);
+}

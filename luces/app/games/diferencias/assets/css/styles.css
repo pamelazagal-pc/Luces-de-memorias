@@ -1,0 +1,460 @@
+
+:root {
+    --color-primary: #bb98de; /* Morado principal */
+    --color-background-light: #f7f6f8; /* Fondo claro */
+    --color-background-dark: #19141e; /* Fondo oscuro */
+    --color-text-dark: #140d1b; /* Texto oscuro */
+    --color-text-light: #ffffff; /* Texto claro */
+    --color-text-gray: #6b7280; /* Gris para texto secundario */
+    --color-text-gray-dark: #e5e7eb; /* Gris claro para texto oscuro */
+    --color-shadow-primary: rgba(187, 152, 222, 0.3);
+    --color-shadow-secondary: rgba(187, 152, 222, 0.1);
+}
+
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+body {
+    background-color: var(--color-background-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilos para el modo oscuro */
+body.dark {
+    background-color: var(--color-background-dark);
+}
+
+.min-h-screen {
+    min-height: 100vh;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+/* Header */
+.main-header {
+    background-color: var(--color-primary);
+    padding: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); /* shadow-lg */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-content {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.header-logo .material-symbols-outlined {
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+}
+
+.header-logo h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-text-light);
+}
+
+.header-icons .material-symbols-outlined {
+    cursor: pointer;
+}
+
+/* Menú */
+.settings-menu-container {
+    position: relative;
+}
+
+.settings-menu {
+    position: absolute;
+    right: 0;
+    margin-top: 0.5rem; 
+    width: 12rem;
+    background-color: var(--color-text-light);
+    border-radius: 0.375rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); 
+    padding-top: 0.25rem;
+    z-index: 20;
+    display: none;
+}
+
+body.dark .settings-menu {
+    background-color: var(--color-background-dark);
+}
+
+.settings-menu.active {
+    display: block; /* Visible al hacer click */
+}
+
+.settings-menu a {
+    display: block;
+    padding: 0.5rem 1rem; 
+    font-size: 0.875rem;
+    color: var(--color-text-gray);
+    transition: background-color 0.15s;
+    display: flex;
+    align-items: center;
+}
+
+body.dark .settings-menu a {
+    color: var(--color-text-gray-dark);
+}
+
+.settings-menu a:hover {
+    background-color: #f3f4f6; 
+}
+
+body.dark .settings-menu a:hover {
+    background-color: #374151;
+}
+
+.settings-menu a .material-symbols-outlined {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+    vertical-align: middle;
+}
+
+/* Footer */
+.main-footer {
+    background-color: var(--color-primary);
+    padding: 1rem; 
+    margin-top: 2rem; 
+}
+
+.footer-content {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--color-text-light);
+    text-align: center;
+    font-size: 0.75rem; 
+}
+
+/* Estilos Específicos del Juego de Diferencias */
+#wrapper {
+    position: relative;
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.25rem;
+}
+
+/* Botón de Regreso */
+.back-button {
+    display: flex;
+    align-items: center;
+    color: var(--color-primary);
+    font-weight: 700; 
+    font-size: 1.125rem;
+    margin-top: 1.5rem;
+    transition: color 0.15s;
+    align-self: flex-start;
+    margin-left: 1.25rem;
+}
+
+.back-button:hover {
+    color: rgba(187, 152, 222, 0.8); /* hover:text-primary/80 */
+}
+
+.back-button .material-symbols-outlined {
+    margin-right: 0.5rem;
+    font-size: 1.875rem; 
+}
+
+/* Título de la Página */
+.page-title {
+    font-size: 1.875rem; 
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 1rem; 
+    text-align: center;
+}
+
+body.dark .page-title {
+    color: var(--color-text-light);
+}
+
+/* Área de Configuración */
+.config-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; 
+    padding: 1rem;
+    border-bottom: 1px solid #ede7f3; 
+}
+
+body.dark .config-area {
+    border-bottom-color: rgba(187, 152, 222, 0.2); 
+}
+
+.config-text {
+    color: var(--color-text-dark);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5; 
+    text-align: center;
+}
+
+body.dark .config-text {
+    color: var(--color-text-light);
+}
+
+.difficulty-buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem; 
+}
+
+.difficulty-button {
+    flex: 1;
+    min-width: 120px; 
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    height: 3rem;
+    padding-left: 1.25rem; 
+    padding-right: 1.25rem; 
+    color: var(--color-text-light);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.015em;
+    transition: background-color 0.15s;
+    border: none;
+}
+
+/* Colores de Dificultad */
+#easy-button {
+    background-color: rgba(187, 152, 222, 0.5);
+}
+#easy-button:hover {
+    background-color: rgba(187, 152, 222, 0.6); 
+}
+
+#medium-button {
+    background-color: var(--color-primary); 
+}
+#medium-button:hover {
+    background-color: rgba(187, 152, 222, 0.9); 
+}
+
+#hard-button {
+    background-color: rgba(187, 152, 222, 0.8); 
+}
+#hard-button:hover {
+    background-color: rgba(187, 152, 222, 0.9);
+}
+
+.difficulty-button.selected {
+    box-shadow: 0 0 0 3px var(--color-primary); /* Anillo morado para el botón seleccionado */
+}
+
+/* Clases de Utilidad */
+.hidden {
+    display: none !important;
+}
+
+/* Área de Juego */
+.game-area {
+    display: flex; /* Cambiado de none a flex para que se muestre al remover 'hidden' */
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Contenedor de Estado del Juego (Tiempo) */
+.game-status-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem; 
+    padding: 1rem; 
+    border-radius: 0.75rem; 
+    background-color: rgba(187, 152, 222, 0.1);
+    margin-bottom: 1rem; 
+    max-width: 400px; 
+}
+
+body.dark .game-status-container {
+    background-color: rgba(187, 152, 222, 0.2);
+}
+
+.game-status-container p {
+    color: var(--color-text-dark);
+    font-size: 1.125rem; 
+    font-weight: 500;
+}
+
+body.dark .game-status-container p {
+    color: var(--color-text-light);
+}
+
+.game-status-container span {
+    font-weight: 700; 
+}
+
+/* Contenedor de Imágenes */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+    gap: 1rem;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+.image-container {
+    aspect-ratio: 1 / 1; 
+    border-radius: 0.75rem; 
+    position: relative;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Controles de Envío */
+.submit-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; 
+    padding: 1rem; 
+    margin-top: 1.5rem; 
+    border-radius: 0.75rem;
+    background-color: var(--color-text-light);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); 
+    max-width: 28rem;
+    width: 100%;
+}
+
+body.dark .submit-controls {
+    background-color: var(--color-background-dark);
+}
+
+.submit-controls label {
+    color: var(--color-text-dark);
+    font-size: 1rem; 
+    font-weight: 500; 
+    line-height: 1.5; 
+    text-align: center;
+}
+
+body.dark .submit-controls label {
+    color: var(--color-text-light);
+}
+
+.submit-controls input[type="number"] {
+    border-radius: 0.75rem; 
+    border: 1px solid #d1d5db; 
+    background-color: var(--color-text-light); 
+    color: var(--color-text-dark);
+    padding: 0.75rem; 
+    text-align: center;
+    font-size: 1.25rem; 
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+body.dark .submit-controls input[type="number"] {
+    border-color: #4b5563; 
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+}
+
+.submit-controls input[type="number"]:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+    outline: none;
+}
+
+.submit-button {
+    display: flex;
+    min-width: 84px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto; /* mx-auto */
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 0.75rem; /* rounded-xl */
+    height: 3rem; /* h-12 */
+    padding-left: 1.25rem; /* px-5 */
+    padding-right: 1.25rem; /* px-5 */
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    font-size: 1rem; /* text-base */
+    font-weight: 700; /* font-bold */
+    line-height: 1.5; /* leading-normal */
+    letter-spacing: 0.015em; /* tracking-[0.015em] */
+    transition: background-color 0.15s;
+    border: none;
+}
+
+.submit-button:hover {
+    background-color: rgba(187, 152, 222, 0.9); /* hover:bg-primary/90 */
+}
+
+.submit-button span {
+    white-space: nowrap; /* truncate */
+}
+
+.restart-button-bottom {
+    display: flex;
+    min-width: 84px;
+    max-width: 480px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 0.75rem; /* rounded-xl */
+    height: 2.5rem; /* h-10 */
+    padding-left: 1rem; /* px-4 */
+    padding-right: 1rem; /* px-4 */
+    background-color: #6b7280; /* bg-gray-500 */
+    color: var(--color-text-light);
+    font-size: 1rem; /* text-base */
+    font-weight: 700; /* font-bold */
+    line-height: 1.5; /* leading-normal */
+    letter-spacing: 0.015em; /* tracking-[0.015em] */
+    transition: background-color 0.15s;
+    border: none;
+}
+
+.restart-button-bottom:hover {
+    background-color: #4b5563; /* hover:bg-gray-600 */
+}
