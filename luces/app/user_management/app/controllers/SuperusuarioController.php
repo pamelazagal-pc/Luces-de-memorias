@@ -7,12 +7,23 @@ class SuperusuarioController {
     private $model;
     private $userModel;
 
+    /**
+     * Constructor de la clase SuperusuarioController.
+     * Inicializa los modelos de Superusuario y Usuario.
+     *
+     * Regresos: void
+     */
     public function __construct($connection) {
         $this->model = new SuperusuarioModel($connection);
         $this->userModel = new UserModel($connection);
     }
 
-    // Método para mostrar el formulario de inserción de Superusuario
+    /**
+     * Muestra el formulario para asignar un Superusuario (Cuidador) a un usuario.
+     *
+     * Regresos: void Incluye la vista 'form_superusuario.php' o redirige a la consulta de usuarios.
+     * Salidas: array $usuario Datos del usuario para pre-llenar el formulario.
+     */
     public function showInsertForm($idUsuario) {
         // Obtener datos del usuario para pre-llenar campos si es necesario
         $usuario = $this->userModel->obtenerUsuarioPorId($idUsuario);
@@ -34,7 +45,19 @@ class SuperusuarioController {
         }
     }
 
-    // Método para insertar el Superusuario
+    /**
+     * Procesa la inserción de un nuevo Superusuario (Cuidador) y lo asocia a un usuario.
+     *
+     * Entradas: int $_POST['idUsuario'] ID del usuario a asociar.
+     * Entradas: string $_POST['nom'] Nombre del Superusuario.
+     * Entradas: string $_POST['ape'] Apellido del Superusuario.
+     * Entradas: string $_POST['fenaci'] Fecha de nacimiento del Superusuario.
+     * Entradas: string $_POST['telefono'] Teléfono del Superusuario.
+     * Entradas: string $_POST['email'] Correo electrónico del Superusuario.
+     * Entradas: string $_POST['relacion'] Relación con el usuario.
+     * Entradas: string $_POST['contraseña'] Contraseña del Superusuario (se hashea).
+     * Regresos: void Redirige a la consulta de usuarios con un mensaje de éxito o error.
+     */
     public function insertarSuperusuario() {
         if (isset($_POST['enviar'])) {
             $idUsuario = (int) $_POST['idUsuario'];
@@ -68,12 +91,24 @@ class SuperusuarioController {
         }
     }
 
-    // Método para mostrar el formulario de login del cuidador
+    /**
+     * Muestra el formulario de inicio de sesión para el Cuidador (Superusuario).
+     *
+     * Regresos: void Incluye la vista 'login_cuidador.php'.
+     */
     public function showLoginCuidadorForm() {
         include "app/views/login_cuidador.php";
     }
 
-    // Método para procesar el login del cuidador
+    /**
+     * Procesa el intento de inicio de sesión del Cuidador (Superusuario).
+     *
+     * Entradas: string $_POST['email'] Correo electrónico del Cuidador.
+     * Entradas: string $_POST['contraseña'] Contraseña del Cuidador.
+     * Regresos: void Redirige a '../../index.php' en caso de éxito, o incluye 'login_cuidador.php' con un mensaje de error.
+     * Salidas: array $_SESSION['cuidador_id'] ID del Superusuario.
+     * Salidas: array $_SESSION['usuario_a_cargo_id'] ID del usuario a cargo del Superusuario.
+     */
     public function loginCuidador() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($_POST['email']);
@@ -102,7 +137,11 @@ class SuperusuarioController {
         }
     }
 
-    // Método para cerrar sesión del cuidador
+    /**
+     * Cierra la sesión del Cuidador (Superusuario).
+     *
+     * Regresos: void Redirige a '../../index.php'.
+     */
     public function logoutCuidador() {
         unset($_SESSION['cuidador_id']);
         unset($_SESSION['cuidador_name']);

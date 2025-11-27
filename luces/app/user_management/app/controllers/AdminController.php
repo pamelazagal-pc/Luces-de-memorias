@@ -3,20 +3,34 @@
 class AdminController {
     
     // Credenciales fijas del administrador
-    private const ADMIN_EMAIL = "adiministracion@gmail.com";
+    private const ADMIN_EMAIL = "adiministraciongmail.com";
     // Contraseña en texto plano para el administrador (según solicitud del usuario)
     private const ADMIN_PASSWORD = 'admin';
 
+    /**
+     * Constructor de la clase AdminController.
+     * Salidas: void No retorna valor.
+     */
     public function __construct() {
         // No se necesita conexión a la base de datos para este controlador
     }
 
-    // Método para mostrar el formulario de login del administrador
+    /**
+     * Muestra el formulario de inicio de sesión para el administrador.
+     *
+     * Salidas: void Incluye la vista 'login_admin.php'.
+     */
     public function showLoginAdminForm() {
         include "app/views/login_admin.php";
     }
 
-    // Método para procesar el login del administrador
+    /**
+     * Procesa el intento de inicio de sesión del administrador.
+     *
+     * Entradas: string $_POST['email'] Correo electrónico ingresado.
+     * Entradas: string $_POST['contraseña'] Contraseña ingresada.
+     * Salidas: void Redirige a '../../index.php' en caso de éxito, o incluye 'login_admin.php' con un mensaje de error.
+     */
     public function loginAdmin() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($_POST['email']);
@@ -51,7 +65,12 @@ class AdminController {
         }
     }
 
-    // Método para cerrar sesión del administrador
+    /**
+     * Cierra la sesión del administrador.
+     *
+     * Retornos: Utiliza la variable superglobal $_SESSION.
+     * Salidas: void Redirige a '../../index.php'.
+     */
     public function logoutAdmin() {
         unset($_SESSION['admin_id']);
         unset($_SESSION['admin_name']);

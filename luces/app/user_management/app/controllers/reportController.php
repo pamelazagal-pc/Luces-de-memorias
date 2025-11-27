@@ -8,11 +8,22 @@ class reportController{
     private $model;
     private $connection;
     
+    /**
+     * Constructor de la clase reportController.
+     * Inicializa la conexión y el modelo de reportes.
+     *
+     */
     public function __construct($connection){
         $this->connection = $connection;
         $this->model = new reportModel($connection);
     }
 
+    /**
+     * Genera un reporte de avance del usuario en formato PDF.
+     * @Entradas: int $idUsuario ID del usuario para el cual se genera el reporte.
+     * @Retornos: void Envía el archivo PDF al navegador para su descarga.
+     * @Salidas: PDF Archivo PDF con el reporte de avance.
+     */
     public function generarReporte($idUsuario){
         
         if (empty($idUsuario) || !is_numeric($idUsuario)) {

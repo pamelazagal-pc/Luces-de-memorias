@@ -3,14 +3,19 @@
 class SessionModel {
     private $connection;
 
+    /**
+     * Constructor de la clase SessionModel.
+     *
+     * @Retornos: void
+     */
     public function __construct($connection) {
         $this->connection = $connection;
     }
 
     /**
      * Inserta un nuevo registro de sesión en la base de datos.
-     * @param int $idUsuario El ID del usuario que inicia sesión.
-     * @return bool True si la inserción fue exitosa, False en caso contrario.
+     *
+     * @Retornos: bool True si la inserción fue exitosa, False en caso contrario.
      */
     public function insertSession($idUsuario) {
         // La tabla se asume 'sesion' y las columnas 'idusuario' y 'fecha'

@@ -6,7 +6,7 @@
     include_once "app/controllers/AdminController.php";
     include_once "app/controllers/DiagnosticoController.php";
     include_once "../../app/controllers/BackupController.php";
-    include_once "config/db_connection.php"; // Se asume que esta conexión es mysqli
+    include_once "config/db_connection.php"; 
 
     // Verificar si la conexión falló
     if ($connection->connect_errno) {
@@ -91,7 +91,7 @@
                 $userController->consultarUsuarios();
                 break;
             case 'diagnostico':
-                // Asumo que el examen diagnóstico es una vista que se muestra aquí
+                
                 // Si no existe, el usuario debe proporcionarla. Por ahora, redirijo al login.
                 // Si el usuario ya está logueado, lo redirijo al menú principal.
                 if (isset($_SESSION['user_id'])) {

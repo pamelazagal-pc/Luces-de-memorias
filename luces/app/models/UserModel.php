@@ -7,8 +7,6 @@
         public function __construct($connection){
 
             $this -> connection = $connection;
-
-
         }
 
         //metodo para insertar u usuario

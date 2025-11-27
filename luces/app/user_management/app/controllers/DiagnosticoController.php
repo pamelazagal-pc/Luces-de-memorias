@@ -6,11 +6,28 @@ include_once "config/db_connection.php";
 class DiagnosticoController {
     private $model;
 
+    /**
+     * Constructor de la clase DiagnosticoController.
+     * Inicializa el modelo de diagnóstico.
+     *
+     * Salidas: void
+     */
     public function __construct($connection) {
         $this->model = new DiagnosticoModel($connection);
     }
 
-public function insertarDiagnostico() {
+    /**
+     * Inserta un nuevo registro de diagnóstico en la base de datos.
+     *
+     * Entradas: int $_POST['idUsuario'] ID del usuario que realiza el diagnóstico.
+     * Entradas: int $_POST['p1'] Respuesta a la pregunta 1 (valor numérico).
+     * Entradas: int $_POST['p2'] Respuesta a la pregunta 2 (valor numérico).
+     * Entradas: int $_POST['p3'] Respuesta a la pregunta 3 (valor numérico).
+     * Entradas: int $_POST['p4'] Respuesta a la pregunta 4 (valor numérico).
+     * Entradas: int $_POST['p5'] Respuesta a la pregunta 5 (valor numérico).
+     * Salidas: void Redirige a '../../index.php' en caso de éxito, o a 'diagnostico.php' en caso de error, con un mensaje de error impreso.
+     */
+    public function insertarDiagnostico() {
         // Asegurarse de que los datos POST existen
         if (isset($_POST['idUsuario']) && isset($_POST['p1']) && isset($_POST['p2']) && isset($_POST['p3']) && isset($_POST['p4']) && isset($_POST['p5'])) {
             
