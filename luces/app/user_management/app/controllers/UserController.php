@@ -11,13 +11,8 @@ class UserController{
     private $model;
     private $sessionModel; // Nuevo modelo de sesión
 
-    /**
-     * Constructor de la clase UserController.
-     * Inicializa los modelos de Usuario y Sesión.
-     *
-     * Parametros: mysqli $connection Objeto de conexión a la base de datos.
-     * Regresos: void
-     */
+    //constructor para el objeto del modelo
+
     public function __construct($connection){
         $this -> model = new UserModel($connection);
         $this -> sessionModel = new SessionModel($connection); // Inicializar el modelo de sesión
@@ -29,39 +24,19 @@ class UserController{
 
     // --- VISTAS ---
 
-    /**
-     * Muestra el formulario de inicio de sesión.
-     *
-     * Parametros: void No recibe parámetros.
-     * Regresos: void Incluye la vista 'login.php'.
-     */
+    //metodo para mostrar el formulario de login
     public function showLoginForm(){
         include_once "app/views/login.php";
     }
 
-    /**
-     * Muestra el formulario de registro de usuario.
-     *
-     * Parametros: void No recibe parámetros.
-     * Regresos: void Incluye la vista 'register.php'.
-     */
+    //metodo para mostrar el formulario de registro
     public function showRegisterForm(){
         include_once "app/views/register.php";
     }
 
     // --- LÓGICA DE AUTENTICACIÓN ---
 
-    /**
-     * Procesa el registro de un nuevo usuario.
-     *
-     * Parametros: void Utiliza la variable superglobal $_POST.
-     * Entradas: string $_POST['nombre'] Nombre del usuario.
-     * Entradas: string $_POST['apellidos'] Apellidos del usuario.
-     * Entradas: string $_POST['fechaNac'] Fecha de nacimiento.
-     * Entradas: string $_POST['email'] Correo electrónico (debe ser único).
-     * Entradas: string $_POST['password'] Contraseña (se hashea en el modelo).
-     * Regresos: void Redirige a 'diagnostico.php' en caso de éxito, o a 'index.php?action=register' con un mensaje de error.
-     */
+    //metodo para registrar un usuario
     public function registerUser(){
         if(isset($_POST['enviar'])){    
             $nombre  = trim($_POST['nombre']);
@@ -108,15 +83,7 @@ class UserController{
         $this->showRegisterForm();
     }
 
-    /**
-     * Procesa el inicio de sesión de un usuario.
-     *
-     * Parametros: void Utiliza la variable superglobal $_POST.
-     * Entradas: string $_POST['email'] Correo electrónico del usuario.
-     * Entradas: string $_POST['password'] Contraseña del usuario.
-     * Regresos: void Redirige a '/proyecto/luces/index.php' en caso de éxito, o a 'index.php?action=login' con un mensaje de error.
-     * Salidas: array $_SESSION['user_id'] ID del usuario.
-     */
+    //metodo para iniciar sesión
     public function loginUser(){
         if(isset($_POST['enviar'])){
             $email = trim($_POST['email']);
@@ -145,12 +112,7 @@ class UserController{
         $this->showLoginForm();
     }
 
-    /**
-     * Cierra la sesión del usuario.
-     *
-     * Parametros: void Utiliza la variable superglobal $_SESSION.
-     * Regresos: void Redirige a 'index.php?action=login'.
-     */
+    //metodo para cerrar sesión
     public function logoutUser(){
         session_unset();
         session_destroy();
@@ -161,13 +123,7 @@ class UserController{
 
     // --- FUNCIONES CRUD (Mantenidas por si acaso, pero no usadas en el flujo de autenticación) ---
 
-    /**
-     * Obtiene y muestra la información de todos los usuarios.
-     *
-     * Parametros: void No recibe parámetros.
-     * Regresos: void Incluye la vista 'consult.php'.
-     * Salidas: array $usuarios Lista de todos los usuarios.
-     */
+    //metodo para obtener la informacion de la consulta
     public function consultarUsuarios(){
 
       $usuarios =  $this -> model -> consultarUsuarios();
@@ -176,13 +132,7 @@ class UserController{
 
     }
 
-    /**
-     * Muestra el formulario de edición para un usuario específico.
-     *
-     * Parametros: int $idUsuario ID del usuario a editar.
-     * Regresos: void Incluye la vista 'form_edit.php' o muestra un mensaje de error.
-     * Salidas: array $usuario Datos del usuario a editar.
-     */
+    //metodo para mostrar el formulario de edición
     public function showEditForm($idUsuario){
         $usuario = $this->model->obtenerUsuarioPorId($idUsuario);
         if ($usuario) {
@@ -193,18 +143,7 @@ class UserController{
         }
     }
 
-    /**
-     * Procesa la actualización de los datos de un usuario.
-     *
-     * Parametros: void Utiliza la variable superglobal $_POST.
-     * Entradas: int $_POST['idUsuario'] ID del usuario a actualizar.
-     * Entradas: string $_POST['nombre'] Nuevo nombre.
-     * Entradas: string $_POST['apellidos'] Nuevos apellidos.
-     * Entradas: string $_POST['fechaNac'] Nueva fecha de nacimiento.
-     * Entradas: string $_POST['email'] Nuevo correo electrónico.
-     * Entradas: string $_POST['contraseña'] Nueva contraseña (opcional, se hashea si se proporciona).
-     * Regresos: void Muestra un mensaje de éxito o error y luego llama a consultarUsuarios().
-     */
+    //metodo para actualizar un usuario
     public function actualizarUsuario(){
         if(isset($_POST['actualizar'])){
             $idUsuario = (int) $_POST['idUsuario'];
@@ -230,12 +169,7 @@ class UserController{
         $this->consultarUsuarios();
     }
 
-    /**
-     * Elimina un usuario de la base de datos.
-     *
-     * Parametros: int $idUsuario ID del usuario a eliminar.
-     * Regresos: void Muestra un mensaje de éxito o error y luego llama a consultarUsuarios().
-     */
+    //metodo para eliminar un usuario
     public function eliminarUsuario($idUsuario){
         $delete = $this->model->eliminarUsuario($idUsuario);
 

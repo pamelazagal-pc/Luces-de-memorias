@@ -4,12 +4,7 @@
         private $connection;
         private $table = "usuario"; // Asumo que la tabla de usuarios se llamará 'usuarios'
 
-        /**
-         * Constructor de la clase UserModel.
-         *
-         * Parametros: mysqli $connection Objeto de conexión a la base de datos.
-         * Parametros: void
-         */
+        //crear el constructor de la clase
         public function __construct($connection){
 
             $this -> connection = $connection;
@@ -17,16 +12,7 @@
 
         }
 
-        /**
-         * Registra un nuevo usuario en la base de datos.
-         *
-         * Parametros: string $nombre Nombre del usuario.
-         * Parametros: string $apellidos Apellidos del usuario.
-         * Parametros: string $fechaNac Fecha de nacimiento.
-         * Parametros: string $email Correo electrónico.
-         * Parametros: string $password Contraseña en texto plano.
-         * Parametros: bool True si el registro fue exitoso, False en caso contrario.
-         */
+        //metodo para registrar un nuevo usuario
         public function registrarUsuario($nombre, $apellidos, $fechaNac, $email, $password){
             // Hashear la contraseña antes de guardarla
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
@@ -39,14 +25,7 @@
             return $statement -> execute();
         }
 
-        /**
-         * Procesa el inicio de sesión de un usuario.
-         *
-         * Parametros: string $email Correo electrónico del usuario.
-         * Parametros: string $password Contraseña en texto plano.
-         * Parametros: array|bool Retorna un array con los datos del usuario (sin la contraseña) si el login es exitoso, o False en caso contrario.
-         * Salidas: array Datos del usuario: idUsuario, nombre, apellidos, email.
-         */
+        //metodo para verificar el login
         public function login($email, $password){
             $sql_statement = "SELECT idUsuario, nombre, apellidos, email, contraseña FROM {$this->table} WHERE email = ?";
             $statement = $this->connection->prepare($sql_statement);
@@ -66,13 +45,7 @@
             return false;
         }
         
-        /**
-         * Consulta todos los usuarios en la base de datos.
-         *
-         * Parametros: void No recibe parámetros.
-         * Parametros: mysqli_result Objeto de resultado de la consulta.
-         * Salidas: mysqli_result Todos los campos de todos los usuarios.
-         */
+        //metodo para consultar usuarios (CRUD)
         public function consultarUsuarios(){
             $sql_statement = "SELECT * FROM {$this->table}";
 
@@ -82,33 +55,17 @@
 
         }
 
-        /**
-         * Obtiene la información de un usuario por su ID.
-         *
-         * Parametros: int $id ID del usuario.
-         * Parametros: array|null Retorna un array asociativo con los datos del usuario, o null si no se encuentra.
-         * Salidas: array Datos del usuario: idUsuario, nombre, apellidos, fechaNac, email, contraseña.
-         */
+        //metodo para obtener un usuario por ID (necesario para editar/eliminar)
         public function obtenerUsuarioPorId($id){
             $sql_statement = "SELECT * FROM {$this->table} WHERE idUsuario = ?";
             $statement = $this->connection->prepare($sql_statement);
             $statement->bind_param("i", $id);
             $statement->execute();
             $result = $statement->get_result();
-            Parametros: $result->fetch_assoc();
+            return $result->fetch_assoc();
         }
 
-        /**
-         * Actualiza la información de un usuario.
-         *
-         * Parametros: int $idUsuario ID del usuario a actualizar.
-         * Parametros: string $nombre Nuevo nombre.
-         * Parametros: string $apellidos Nuevos apellidos.
-         * Parametros: string $fechaNac Nueva fecha de nacimiento.
-         * Parametros: string $email Nuevo correo electrónico.
-         * Parametros: string|null $contraseña Nueva contraseña hasheada (opcional).
-         * Parametros: bool True si la actualización fue exitosa, False en caso contrario.
-         */
+        //metodo para actualizar un usuario
         public function actualizarUsuario($idUsuario, $nombre, $apellidos, $fechaNac, $email, $contraseña = null){
             if ($contraseña) {
                 $sql_statement = "UPDATE {$this->table} SET nombre = ?, apellidos = ?, fechaNac = ?, email = ?, contraseña = ? WHERE idUsuario = ?";
@@ -122,12 +79,7 @@
             return $statement->execute();
         }
 
-        /**
-         * Elimina un usuario de la base de datos.
-         *
-         * Parametros: int $idUsuario ID del usuario a eliminar.
-         * Parametros: bool True si la eliminación fue exitosa, False en caso contrario.
-         */
+        //metodo para eliminar un usuario
         public function eliminarUsuario($idUsuario){
             $sql_statement = "DELETE FROM {$this->table} WHERE idUsuario = ?";
             $statement = $this->connection->prepare($sql_statement);
@@ -136,10 +88,9 @@
         }
 
         /**
-         * Verifica si un correo electrónico ya existe en la base de datos.
-         *
-         * Parametros: string $email Correo electrónico a verificar.
-         * Parametros: bool True si el correo existe, False en caso contrario.
+         * Método para verificar si un correo electrónico ya existe en la base de datos.
+         * @param string $email - Correo electrónico a verificar.
+         * @return bool - True si el correo existe, False en caso contrario.
          */
         public function verificarCorreoExistente($email){
             $sql_statement = "SELECT idUsuario FROM {$this->table} WHERE email = ?";
@@ -152,13 +103,7 @@
             return $statement->num_rows > 0;
         }
 
-        /**
-         * Obtiene el puntaje total acumulado por un usuario.
-         *
-         * Parametros: int $idUsuario ID del usuario.
-         * Parametros: int Puntaje total acumulado.
-         * Salidas: int Puntaje total.
-         */
+        // Método para obtener el puntaje total del usuario
         public function obtenerPuntajeTotal($idUsuario){
             $sql_statement = "SELECT COALESCE(SUM(dj.puntuacion), 0) as puntos_totales
                               FROM `sesion` s

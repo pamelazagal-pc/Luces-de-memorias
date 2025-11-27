@@ -8,25 +8,11 @@ class reportController{
     private $model;
     private $connection;
     
-    /**
-     * Constructor de la clase reportController.
-     * Inicializa la conexión y el modelo de reportes.
-     *
-     * @param mysqli $connection Objeto de conexión a la base de datos.
-     * @return void
-     */
     public function __construct($connection){
         $this->connection = $connection;
         $this->model = new reportModel($connection);
     }
 
-    /**
-     * Genera un reporte de avance del usuario en formato PDF.
-     *
-     * @param int $idUsuario ID del usuario para el cual se generará el reporte.
-     * @return void Envía el archivo PDF al navegador para su descarga.
-     * @output PDF Archivo PDF con el reporte de avance.
-     */
     public function generarReporte($idUsuario){
         
         if (empty($idUsuario) || !is_numeric($idUsuario)) {

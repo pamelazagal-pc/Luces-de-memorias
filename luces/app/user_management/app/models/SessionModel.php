@@ -3,21 +3,14 @@
 class SessionModel {
     private $connection;
 
-    /**
-     * Constructor de la clase SessionModel.
-     *
-     * @Parametros: mysqli $connection Objeto de conexión a la base de datos.
-     * @Retornos: void
-     */
     public function __construct($connection) {
         $this->connection = $connection;
     }
 
     /**
      * Inserta un nuevo registro de sesión en la base de datos.
-     *
-     * @Parametros: int $idUsuario El ID del usuario que inicia sesión.
-     * @Retornos: bool True si la inserción fue exitosa, False en caso contrario.
+     * @param int $idUsuario El ID del usuario que inicia sesión.
+     * @return bool True si la inserción fue exitosa, False en caso contrario.
      */
     public function insertSession($idUsuario) {
         // La tabla se asume 'sesion' y las columnas 'idusuario' y 'fecha'

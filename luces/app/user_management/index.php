@@ -6,7 +6,7 @@
     include_once "app/controllers/AdminController.php";
     include_once "app/controllers/DiagnosticoController.php";
     include_once "../../app/controllers/BackupController.php";
-    include_once "config/db_connection.php"; 
+    include_once "config/db_connection.php"; // Se asume que esta conexión es mysqli
 
     // Verificar si la conexión falló
     if ($connection->connect_errno) {

@@ -3,26 +3,10 @@
 class reportModel{
     private $connection;
     
-    /**
-     * Constructor de la clase reportModel.
-     *
-     * @Parametros: mysqli $connection Objeto de conexión a la base de datos.
-     * @Retornos: void
-     */
     public function __construct($connection){
         $this->connection = $connection;
     }
     
-    /**
-     * Obtiene todos los datos necesarios para generar el reporte de un usuario.
-     *
-     * @Parametros: int $idUsuario ID del usuario.
-     * @Retornos: array|null Retorna un array con 'usuario', 'sesiones', 'estadisticas' y 'estadisticas_por_juego', o null si el usuario no existe.
-     * @Salidas: array 'usuario' Información básica del usuario.
-     * @Salidas: array 'sesiones' Historial detallado de sesiones de juego.
-     * @Salidas: array 'estadisticas' Estadísticas generales (total de sesiones, promedio de puntos, etc.).
-     * @Salidas: array 'estadisticas_por_juego' Estadísticas agregadas por tipo de juego.
-     */
     public function obtenerDatosReporteUsuario($idUsuario){
         // Consulta para obtener información básica del usuario
         $sql_usuario = "SELECT idUsuario, nombre, apellidos, email, fechaNac FROM usuario  WHERE idUsuario = ?";
@@ -128,13 +112,6 @@ class reportModel{
     }
 
 
-    /**
-     * Obtiene los datos de conteo de juegos jugados por tipo para la gráfica de pastel.
-     *
-     * @Parametros: int $idUsuario ID del usuario.
-     * @Retornos: array Retorna un array con el formato [[tipo_juego, total_jugado], ...].
-     * @Salidas: array Datos en formato compatible con PHPlot para la gráfica de pastel.
-     */
     public function obtenerDatosGraficaJuegos($idUsuario){
         $sql_statement = "SELECT 
                             CASE 
@@ -161,7 +138,7 @@ class reportModel{
             $data[] = [$row['tipo_juego'], $row['total']];
         }
         
-        Retornos: $data;
+        return $data;
     }
 }
 
